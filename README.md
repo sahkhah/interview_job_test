@@ -1,5 +1,9 @@
 # job_interview_task
 
+Couldn't get enough time to code, the home page and the default stepper widgets
+but completed the rest
+
+
 A new Flutter project.
 
 ## Getting Started
