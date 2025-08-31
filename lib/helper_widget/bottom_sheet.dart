@@ -3,9 +3,14 @@ import 'package:job_interview_task/bio_info.dart';
 import 'package:job_interview_task/helper_widget/button_widget.dart';
 import 'package:job_interview_task/helper_widget/text_widget.dart';
 
-class BottomSheetEPage extends StatelessWidget {
+class BottomSheetEPage extends StatefulWidget {
   const BottomSheetEPage({super.key});
 
+  @override
+  State<BottomSheetEPage> createState() => _BottomSheetEPageState();
+}
+
+class _BottomSheetEPageState extends State<BottomSheetEPage> {
   void _showBottomSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -68,6 +73,7 @@ class BottomSheetEPage extends StatelessWidget {
       },
     );
   }
+
 
   @override
   Widget build(BuildContext context) {

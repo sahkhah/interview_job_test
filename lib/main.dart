@@ -6,7 +6,7 @@ import 'package:job_interview_task/helper_widget/bottom_sheet.dart';
 import 'package:job_interview_task/helper_widget/drop_downbutton.dart';
 import 'package:job_interview_task/helper_widget/password_strength_widget.dart';
 import 'package:job_interview_task/helper_widget/success_alert.dart';
-import 'package:job_interview_task/stepper_page.dart';
+import 'package:job_interview_task/onboarding_screen.dart';
 import 'package:job_interview_task/verify.dart';
 
 void main() {
@@ -24,7 +24,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: SuccessAlert(),
+      home: OnboardingScreen(),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:job_interview_task/verify.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -175,9 +176,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         child: GestureDetector(
                           onTap: currentPage == onboardingData.length - 1
                       ? () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text("Get Started clicked!")),
-                        );
+                        Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (context) =>
+                                  VerifyOtpPage(),
+                        ),
+                      );
+                        
                       }
                         : nextPage,
                           child: Container(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:job_interview_task/bio_info.dart';
 import 'package:job_interview_task/helper_widget/back_widget.dart';
 import 'package:job_interview_task/helper_widget/button_widget.dart';
 import 'package:job_interview_task/helper_widget/text_widget.dart';
@@ -86,7 +87,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                 TextWidget.titleText(text: 'Verify'),
+                  TextWidget.titleText(text: 'Verify'),
                   const SizedBox(height: 10.0),
                   RichText(
                     text: const TextSpan(
@@ -175,7 +176,15 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
               ),
             ),
             const Spacer(),
-            buttonWidget(text: 'Next',),
+            GestureDetector(
+              onTap: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => BioInfoPage()),
+                );
+              },
+              child: buttonWidget(text: 'Next'),
+            ),
             SizedBox(height: 30.0),
           ],
         ),
@@ -183,72 +192,3 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
     );
   }
 }
-
-
-
-/*  Text(
-                    _enableResend
-                        ? "Didn’t receive code?"
-                        : "Resend code in $_secondsRemaining seconds",
-                    style: const TextStyle(fontSize: 14, color: Colors.black54),
-                  ),
-                  const SizedBox(height: 10),
-                  ElevatedButton(
-                    onPressed: _enableResend ? _resendCode : null,
-                    child: const Text("Resend OTP"),
-                  ),
-                  const SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: _verifyOtp,
-                    child: const Text("Verify OTP"), 
-                  ),*/
-//Success alert button
-/* Container(
-                margin: const EdgeInsets.all(16),
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.green.shade50,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Colors.green.shade200),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(Icons.check_circle,
-                        color: Colors.green, size: 28),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: const [
-                          Text(
-                            "Success Alert",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.green,
-                            ),
-                          ),
-                          SizedBox(height: 4),
-                          Text(
-                            "Yeeeah! Your verification is successful",
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.black87,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          _showAlert = false;
-                        });
-                      },
-                      child: const Icon(Icons.close,
-                          size: 20, color: Colors.black54),
-                    ),
-                  ],
-                ),
-              ) */
