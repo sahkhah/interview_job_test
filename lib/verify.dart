@@ -1,23 +1,10 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:job_interview_task/helper_widget/back_widget.dart';
+import 'package:job_interview_task/helper_widget/button_widget.dart';
+import 'package:job_interview_task/helper_widget/text_widget.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-//import 'package:pin_code_fields/pin_code_fields.dart';
-
-/* class VerifyPage extends StatefulWidget {
-  const VerifyPage({super.key});
-
-  @override
-  State<VerifyPage> createState() => _VerifyPageState();
-}
-
-class _VerifyPageState extends State<VerifyPage> {
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold();
-  }
-}
- */
 
 class VerifyOtpPage extends StatefulWidget {
   const VerifyOtpPage({super.key});
@@ -88,132 +75,133 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
     return Scaffold(
       backgroundColor: Color(0xffFFFFFF),
       body: Container(
-        margin: const EdgeInsets.only(left: 12, top: 190.0),
-        width: 351.0,
+        margin: const EdgeInsets.only(left: 10.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          //mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              "Verify Acccount",
-              style: TextStyle(
-                fontSize: 28.0,
-                color: Color(0xff222222),
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 10.0),
-            RichText(
-              text: const TextSpan(
-                style: TextStyle(height: 1.8),
+            backButton(),
+            Container(
+              margin: const EdgeInsets.only(left: 12, top: 190.0),
+              width: 351.0,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  TextSpan(
-                    text:
-                        "Please enter the 6-digit OTP sent to your email address, number ",
-                    style: TextStyle(fontSize: 14.0, color: Color(0xff595959)),
+                 TextWidget.titleText(text: 'Verify'),
+                  const SizedBox(height: 10.0),
+                  RichText(
+                    text: const TextSpan(
+                      style: TextStyle(height: 1.8),
+                      children: [
+                        TextSpan(
+                          text:
+                              "Please enter the 6-digit OTP sent to your email address, number ",
+                          style: TextStyle(
+                            fontSize: 14.0,
+                            color: Color(0xff595959),
+                          ),
+                        ),
+                        TextSpan(
+                          text: "lobar***@gmail.com ",
+                          style: TextStyle(
+                            fontSize: 14.0,
+                            color: Color(0xff03A071),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  TextSpan(
-                    text: "lobar***@gmail.com ",
-                    style: TextStyle(fontSize: 14.0, color: Color(0xff03A071)),
+                  const SizedBox(height: 20),
+                  PinCodeTextField(
+                    textStyle: TextStyle(
+                      fontSize: 15.0,
+                      color: Color(0xff222222),
+                    ),
+                    controller: otpController,
+                    appContext: context,
+                    length: 6,
+                    keyboardType: TextInputType.number,
+                    animationType: AnimationType.scale,
+                    pinTheme: PinTheme(
+                      shape: PinCodeFieldShape.box,
+                      borderRadius: BorderRadius.circular(16.0),
+                      fieldHeight: 50,
+                      fieldWidth: 50,
+                      activeFillColor: Color(0xffFFFFFF),
+                      inactiveFillColor: Color(0xffFFFFFF),
+                      selectedFillColor: Color(0xffFFFFFF),
+                      activeColor: Color(0xffDDAA4F),
+                      inactiveColor: Color(0xffE9E9E9),
+                      selectedColor: Color(0xffDDAA4F),
+                      borderWidth: 0.5,
+                      activeBorderWidth: 1.0,
+                    ),
+                    animationDuration: const Duration(milliseconds: 300),
+                    enableActiveFill: true,
+                    onChanged: (value) {
+                      otp = value;
+                    },
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 20),
-            PinCodeTextField(
-              textStyle: TextStyle(fontSize: 15.0, color: Color(0xff222222)),
-              controller: otpController,
-              appContext: context,
-              length: 6,
-              keyboardType: TextInputType.number,
-              animationType: AnimationType.scale,
-              pinTheme: PinTheme(
-                shape: PinCodeFieldShape.box,
-                borderRadius: BorderRadius.circular(16.0),
-                fieldHeight: 50,
-                fieldWidth: 50,
-                activeFillColor: Color(0xffFFFFFF),
-                inactiveFillColor: Color(0xffFFFFFF),
-                selectedFillColor: Color(0xffFFFFFF),
-                activeColor: Color(0xffDDAA4F),
-                inactiveColor: Color(0xffE9E9E9),
-                selectedColor: Color(0xffDDAA4F),
-                borderWidth: 0.5,
-                activeBorderWidth: 1.0,
-              ),
-              animationDuration: const Duration(milliseconds: 300),
-              enableActiveFill: true,
-              onChanged: (value) {
-                otp = value;
-              },
-            ),
-            const SizedBox(height: 20),
-             RichText(
-              text: const TextSpan(
-                style: TextStyle(height: 1.8),
-                children: [
-                  TextSpan(
-                    text:
-                        "Didn’t get OTP? ",
-                    style: TextStyle(fontSize: 14.0, color: Color(0xff525252)),
-                  ),
-                  TextSpan(
-                    text: "Resend in ",
-                    style: TextStyle(fontSize: 14.0, color: Color(0xff222222), fontWeight: FontWeight.bold,),
-                  ),
-                  TextSpan(
-                    text: "0.6s ",
-                    style: TextStyle(fontSize: 14.0, color: Color(0xff04C88D)),
+                  const SizedBox(height: 20),
+                  RichText(
+                    text: const TextSpan(
+                      style: TextStyle(height: 1.8),
+                      children: [
+                        TextSpan(
+                          text: "Didn’t get OTP? ",
+                          style: TextStyle(
+                            fontSize: 14.0,
+                            color: Color(0xff525252),
+                          ),
+                        ),
+                        TextSpan(
+                          text: "Resend in ",
+                          style: TextStyle(
+                            fontSize: 14.0,
+                            color: Color(0xff222222),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        TextSpan(
+                          text: "0.6s ",
+                          style: TextStyle(
+                            fontSize: 14.0,
+                            color: Color(0xff04C88D),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
             const Spacer(),
-                 Center(
-                   child: Container(
-                      width: 300.0,
-                      height: 50,
-                      //padding: const EdgeInsets.fromLTRB(40, 20, 40, 20),
-                      //margin: const EdgeInsets.only(left: 38.0),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16.0),
-                        color: Color(0xffDDAA4F),
-                      ),
-                      child: Center(
-                        child: Text(
-                          'Next',
-                          style: TextStyle(
-                            color: Color(0xff222222),
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14.0,
-                          ),
-                        ),
-                      ),
-                    ),
-                 ),
-                 const SizedBox(height: 20.0,)
-           /*  Text(
-              _enableResend
-                  ? "Didn’t receive code?"
-                  : "Resend code in $_secondsRemaining seconds",
-              style: const TextStyle(fontSize: 14, color: Colors.black54),
-            ),
-            const SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: _enableResend ? _resendCode : null,
-              child: const Text("Resend OTP"),
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: _verifyOtp,
-              child: const Text("Verify OTP"), 
-            ),*/
+            buttonWidget(text: 'Next',),
+            SizedBox(height: 30.0),
           ],
         ),
       ),
     );
   }
 }
+
+
+
+/*  Text(
+                    _enableResend
+                        ? "Didn’t receive code?"
+                        : "Resend code in $_secondsRemaining seconds",
+                    style: const TextStyle(fontSize: 14, color: Colors.black54),
+                  ),
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    onPressed: _enableResend ? _resendCode : null,
+                    child: const Text("Resend OTP"),
+                  ),
+                  const SizedBox(height: 20),
+                  ElevatedButton(
+                    onPressed: _verifyOtp,
+                    child: const Text("Verify OTP"), 
+                  ),*/
 //Success alert button
 /* Container(
                 margin: const EdgeInsets.all(16),
